@@ -1,0 +1,47 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 15, 15, 26;
+  --background-end-rgb: 22, 22, 38;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(135deg, rgb(var(--background-start-rgb)), rgb(var(--background-end-rgb)));
+  min-height: 100vh;
+}
+
+@layer components {
+  .dashboard-panel {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl;
+  }
+  
+  .metric-card {
+    @apply dashboard-panel p-6 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-cyan-500/10;
+  }
+  
+  .primary-action {
+    @apply flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-primary-600 px-5 py-3 font-semibold text-white transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25;
+  }
+  
+  .secondary-action {
+    @apply flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 font-semibold text-white transition-all duration-200 hover:bg-white/20;
+  }
+  
+  .form-field {
+    @apply w-full rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-3 text-white outline-none transition-all focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500;
+  }
+  
+  .data-table {
+    @apply w-full text-left;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-sm font-medium text-slate-400;
+  }
+  .data-table td {
+    @apply px-4 py-3 border-t border-white/5;
+  }
+}

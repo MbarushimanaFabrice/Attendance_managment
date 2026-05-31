@@ -1,0 +1,18 @@
+services:
+  tcp-bridge:
+    build:
+      context: .
+    container_name: tcp-bridge
+    env_file:
+      - .env
+    environment:
+      PORT: ${PORT:-5001}
+      DEFAULT_DEVICE_PORT: ${DEFAULT_DEVICE_PORT:-5005}
+      DEVICE_LICENSE: ${DEVICE_LICENSE:-1261}
+      COMMAND_TIMEOUT_MS: ${COMMAND_TIMEOUT_MS:-10000}
+      IDLE_TIMEOUT_MS: ${IDLE_TIMEOUT_MS:-250}
+      MAX_RESPONSE_BYTES: ${MAX_RESPONSE_BYTES:-4194304}
+      DEBUG_TCP: ${DEBUG_TCP:-false}
+    ports:
+      - "${PORT:-5001}:5001"
+    restart: unless-stopped

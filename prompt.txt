@@ -1,0 +1,165 @@
+
+
+
+
+I have an existing Attendance Management System as a reference project. It previously used FKBridge and FK623Attend.dll to communicate with the hardware device and the backend.
+
+That DLL cannot be deployed on a Linux VPS, so I want to replace it with my own bridge implementation that works on Linux.
+
+My current workspace has three parts:
+- backend
+- frontend
+- tcp-bridge
+
+Goal:
+Build a custom tcp-bridge service that does not depend on FKBridge or FK623Attend.dll, and make it work with the existing backend/server.js and frontend.
+
+What I need the new bridge to support:
+- connect/disconnect to the attendance device
+- push users/students to the device
+- pull users/students from the device
+- pull attendance logs from the device
+- keep the same API behavior expected by the backend and frontend as much as possible
+- run on a Linux server/VPS
+
+Important constraints:
+- Do not use FK623Attend.dll
+- Do not rely on Windows-only components
+- Keep the bridge self-contained and deployable on Linux
+- Preserve compatibility with the existing backend routes if possible
+- Use the old Attendance Management System only as a reference for device communication behavior
+
+Please inspect the current backend, frontend, and tcp-bridge code, then implement the missing bridge logic step by step. If there are unknown device protocol details, identify them clearly and make the code structure easy to extend.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Based on all files and filder I have and what I metioned help me to make this prompt clear for copilot AI
+My issue is before I was using this Attendance_managment_system codes and FKBridge file include FK623Attend.dll that help me in communication of hardware device and backend/server.js 
+Now my issue is I want to build my own bridge because this FK623Attend.dll I can not deploy it to linux vps 
+Now here in root folder I have (backend,frontend and tcp-bridge)  where I'm building my own bridge without depend on FKBridge/FK623Attend.dll, I want functionality such us pull, push attendance logs from device now help me to implement that.  remember Attendance_managment_system if for reference  and I want to build my own tcp-bridge i can deploy on linux server 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+You are an expert debugging agent. I have an attendance management system with three parts: backend, frontend, and tcp-bridge. The bridge must work on Linux and must not depend on FKBridge or FK623Attend.dll.
+
+Current problem:
+When I try to pull attendance logs, I get “Request failed with status code 500”.
+
+Your task:
+
+Inspect the current backend, frontend, and tcp-bridge code.
+Trace the full pull-logs flow from the frontend button to the backend route to the bridge and back.
+Find the exact source of the 500 error.
+Fix the root cause, not just the symptom.
+Keep the existing API behavior compatible if possible.
+Make the bridge Linux-safe and self-contained.
+If device protocol details are unknown, isolate them clearly and make the code easy to extend.
+Add or improve validation, error handling, and logging so failures are easier to diagnose next time.
+After fixing, verify the pull-logs path end to end.
+What to inspect first:
+
+server.js
+deviceController.js
+attendanceController.js
+server.js
+api.ts
+page.tsx
+What to look for:
+
+malformed or missing request body handling
+route handler crashes before try/catch
+timeout problems
+bridge response parsing problems
+backend expecting a different response shape than the bridge returns
+any endpoint mismatch between frontend, backend, and bridge
+bad assumptions about readMark, logs format, or device connection state
+Expected output:
+
+Explain the exact root cause of the 500 error.
+Show the files and lines involved.
+Apply the minimum safe fix.
+Tell me how to retest it.
